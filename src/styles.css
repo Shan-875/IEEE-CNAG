@@ -781,6 +781,52 @@ p {
   filter: drop-shadow(0 0 32px rgba(0, 102, 255, 0.4));
 }
 
+.hero-globe-3d {
+  position: absolute !important;
+  inset: -14% -18% -14% 24%;
+  width: auto !important;
+  height: auto !important;
+  z-index: 0;
+  opacity: 0.94;
+  pointer-events: auto;
+}
+
+.hero-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 9, 22, 0.9) 0%,
+    rgba(4, 9, 22, 0.68) 42%,
+    rgba(4, 9, 22, 0.14) 70%,
+    transparent 100%
+  );
+}
+
+.hero-globe-3d .arthean-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero-globe-3d .arthean-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-panel img.hero-ieee-logo,
+.hero-panel span,
+.hero-panel strong,
+.hero-panel small {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
 .hero-panel img.hero-ieee-logo {
   position: relative;
   z-index: 1;
@@ -788,7 +834,7 @@ p {
   max-width: 100%;
   height: auto;
   margin-bottom: 22px;
-  filter: drop-shadow(0 4px 16px rgba(0, 102, 255, 0.35));
+  filter: drop-shadow(0 4px 16px rgba(0, 102, 255, 0.45));
 }
 
 .hero-panel span {

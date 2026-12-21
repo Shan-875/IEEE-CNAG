@@ -1,32 +1,40 @@
-import { useEffect, useState } from "react";
-import { Hero3DOrb } from "./Hero3DOrb";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { IEEEOpening3D } from "./IEEEOpening3D";
 
 export function Preloader({ onDone }: { onDone: () => void }) {
   const [out, setOut] = useState(false);
+  const enteredRef = useRef(false);
+  const exitTimerRef = useRef<number | null>(null);
 
-  useEffect(() => {
+  const handleEnter = useCallback(() => {
+    if (enteredRef.current) return;
+    enteredRef.current = true;
+    setOut(true);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t1 = window.setTimeout(() => setOut(true), reduce ? 200 : 1700);
-    const t2 = window.setTimeout(onDone, reduce ? 280 : 2300);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    exitTimerRef.current = window.setTimeout(onDone, reduce ? 120 : 900);
   }, [onDone]);
 
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoTimer = window.setTimeout(handleEnter, reduce ? 260 : 2500);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      clearTimeout(autoTimer);
+      if (exitTimerRef.current !== null) clearTimeout(exitTimerRef.current);
+    };
+  }, [handleEnter]);
+
   return (
-    <div className={`preloader ${out ? "is-out" : ""}`}>
-      <Hero3DOrb className="preloader-orb" size={460} />
-      <div className="pre-core">
-        <img
-          src={`${import.meta.env.BASE_URL}ieee-logo-white.svg`}
-          alt="IEEE - Advancing Technology for Humanity"
-          className="pre-full-logo"
-        />
-        <p>IEEE Kerala Section</p>
-        <h1>CNAG</h1>
-        <span>Consultants’ Network Affinity Group</span>
-      </div>
-    </div>
+    <IEEEOpening3D
+      isPreloader
+      autoEnter
+      interactive
+      autoOrbit
+      isOut={out}
+      onEnter={handleEnter}
+    />
   );
 }

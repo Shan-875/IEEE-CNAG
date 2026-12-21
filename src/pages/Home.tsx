@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Hero3DOrb } from "../components/Hero3DOrb";
+import { Arthean3DScene } from "../components/Arthean3DScene";
 import { KineticDomainRotator } from "../components/KineticDomainRotator";
 import { audiences, domains, events, professionalExecom, studentExecom, executiveCommittee, mission } from "../data";
 
@@ -68,7 +68,8 @@ export function Home() {
             </div>
           </div>
           <div className="hero-panel" aria-label="CNAG identity">
-            <Hero3DOrb className="hero-orb" size={340} />
+            <Arthean3DScene mode="globe" className="hero-globe-3d" />
+            <div className="hero-panel-scrim" aria-hidden="true" />
             <img src={`${import.meta.env.BASE_URL}ieee-logo-white.svg`} alt="IEEE - Advancing Technology for Humanity" className="hero-ieee-logo" />
             <span>Kerala Section</span>
             <strong>Consultants’ Network</strong>
